@@ -1,21 +1,22 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Franciscus De Jong | Sites, agentes de IA e sistemas que vendem</title>
 <meta name="description" content="Crio sites, sistemas e agentes de IA para empresas do [Rio de Janeiro - RJ] que querem atrair mais clientes e construir autoridade online.">
-<meta name="theme-color" content="#0b6b5b">
+<meta name="theme-color" content="#1a3b7a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a3b7a'/%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; }
-  a { color: #0b6b5b; text-decoration: none; }
-  a:hover { color: #073d34; }
-  ::selection { background: #b8efd6; }
+  a { color: #1a3b7a; text-decoration: none; }
+  a:hover { color: #0f2452; }
+  ::selection { background: #c7d6f3; }
   img { display: block; max-width: 100%; }
 
   @keyframes bubbleIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
@@ -23,46 +24,104 @@
   @keyframes softglow { 0%,100% { opacity:.5; } 50% { opacity:.85; } }
 
   /* hover (substitui o style-hover do editor) */
-  .hv-wa:hover { background: #073d34 !important; }
-  .hv-primary:hover { background: #073d34 !important; transform: translateY(-1px); }
-  .hv-ghost:hover { border-color: #0b6b5b !important; color: #0b6b5b !important; }
+  .hv-wa:hover { background: #0f2452 !important; }
+  .hv-primary:hover { background: #0f2452 !important; transform: translateY(-1px); }
+  .hv-ghost:hover { border-color: #1a3b7a !important; color: #1a3b7a !important; }
   .hv-card { transition: transform .2s, box-shadow .2s; }
-  .hv-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(13,27,22,.35); }
+  .hv-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(11,21,48,.35); }
   .hv-lift:hover { transform: translateY(-2px); }
   .hv-white:hover { color: #fff !important; }
+
+
+  /* projetos já realizados */
+  .done-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
+  .done-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e5e9f1; border-radius: 20px; overflow: hidden; color: inherit; -webkit-tap-highlight-color: transparent;
+    transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s cubic-bezier(.2,.7,.2,1), border-color .3s ease, opacity .6s ease; }
+  .done-card:focus-visible { outline: 3px solid #1a3b7a; outline-offset: 3px; }
+  .done-shot { position: relative; aspect-ratio: 16/10; background: var(--bg); overflow: hidden; border-bottom: 1px solid #e5e9f1; }
+  .done-bar { position: absolute; z-index: 4; inset: 0 0 auto 0; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #fff; border-bottom: 1px solid rgba(0,0,0,.06); }
+  .done-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d6dbe5; }
+  .done-bar span { margin-left: 8px; flex: 1; min-width: 0; font-size: 11.5px; font-weight: 600; color: #67728c; background: #eef1f6; border-radius: 999px; padding: 3px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .done-hero { position: absolute; inset: 30px 0 0 0; padding: 0 8%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; color: var(--ink); }
+  .done-hero::before { content: ""; position: absolute; right: -14%; top: 50%; width: 58%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); transform: translateY(-46%); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .done-hero > * { position: relative; z-index: 1; max-width: 66%; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .done-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .78; }
+  .done-name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.02; letter-spacing: -.02em; }
+  .done-line { font-size: 13px; line-height: 1.4; opacity: .85; }
+  .done-pill { margin-top: 4px; font-size: 11.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s cubic-bezier(.2,.7,.2,1); }
+  .done-body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; }
+  .done-tag { align-self: flex-start; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1a3b7a; background: #e7edf8; padding: 4px 10px; border-radius: 999px; }
+  .done-body h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 4px 0 0; color: #0b1530; }
+  .done-body p { margin: 0; font-size: 15px; line-height: 1.6; color: #4b5872; }
+  .done-link { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: #1a3b7a; }
+  .done-link svg { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+
+  .done-print { position: absolute; z-index: 3; inset: 30px 0 0 0; background-size: cover; background-position: top center; background-repeat: no-repeat; transform-origin: top center; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .done-print::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(11,21,48,.16)); opacity: 0; transition: opacity .5s ease; }
+  .done-card.is-active .done-print { transform: scale(1.06); }
+  .done-card.is-active .done-print::after { opacity: 1; }
+  /* destaque: mouse em cima (computador) ou card no meio da tela (celular) */
+  @media (hover: hover) {
+    .done-card:hover { color: inherit; transform: translateY(-6px); border-color: #c5d1ea; box-shadow: 0 30px 60px -30px rgba(11,21,48,.5); }
+    .done-card:hover .done-hero::before { transform: translateY(-46%) translateX(-6%) scale(1.12); }
+    .done-card:hover .done-hero > * { transform: translateY(-3px); }
+    .done-card:hover .done-pill { box-shadow: 0 10px 20px -10px rgba(0,0,0,.5); }
+    .done-card:hover .done-link svg { transform: translate(3px, -3px); }
+    .done-card:hover .done-print { transform: scale(1.06); }
+    .done-card:hover .done-print::after { opacity: 1; }
+    .js .done-card.in:hover { transform: translateY(-6px); }
+  }
+  .done-card.is-active { transform: translateY(-6px); border-color: #c5d1ea; box-shadow: 0 30px 60px -30px rgba(11,21,48,.5); }
+  .done-card.is-active .done-hero::before { transform: translateY(-46%) translateX(-6%) scale(1.12); }
+  .done-card.is-active .done-hero > * { transform: translateY(-3px); }
+  .done-card.is-active .done-pill { box-shadow: 0 10px 20px -10px rgba(0,0,0,.5); }
+  .done-card.is-active .done-link svg { transform: translate(3px, -3px); }
+  .done-card:active, .js .done-card.in:active { transform: translateY(-2px) scale(.985); transition-duration: .15s; }
+
+  /* entrada suave quando o card aparece na tela */
+  .js .done-card { opacity: 0; transform: translateY(28px); }
+  .js .done-card.in { opacity: 1; transform: none; }
+  .js .done-card.in.is-active { transform: translateY(-6px); }
 
   /* responsivo */
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr !important; gap: 44px !important; padding: 52px 24px 64px !important; }
-    .ad-grid, .svc-grid, .steps-grid, .proj-grid, .about-grid { grid-template-columns: 1fr !important; }
+    .ad-grid, .svc-grid, .steps-grid, .proj-grid, .about-grid, .done-grid { grid-template-columns: 1fr !important; }
     .h1-hero { font-size: 40px !important; }
     .h2-big { font-size: 32px !important; }
     .sec-pad { padding: 64px 24px !important; }
     .about-photo { max-width: 320px; }
   }
+  @media (max-width: 640px) {
+    .nav-link { display: none; }
+    .done-hero::before { width: 42%; right: -16%; }
+  }
   @media (max-width: 480px) {
     .h1-hero { font-size: 33px !important; }
     .h2-big { font-size: 27px !important; }
     .cta-big { font-size: 30px !important; }
+    .about-quote { font-size: 24px !important; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { animation: none !important; }
-    .hv-card, .hv-primary, .hv-lift { transition: none !important; }
+    .hv-card, .hv-primary, .hv-lift, .done-card, .done-link svg { transition: none !important; }
+    .done-hero::before, .done-hero > *, .done-pill, .done-print { transition: none !important; }
+    .js .done-card { opacity: 1 !important; transform: none !important; }
   }
 </style>
 </head>
 <body>
-<div id="top" style="font-family: 'Manrope', system-ui, sans-serif; color: #10201b; background: #ffffff; overflow-x: hidden;">
+<div id="top" style="font-family: 'Manrope', system-ui, sans-serif; color: #0f1b33; background: #ffffff; overflow-x: hidden;">
 
   <!-- HEADER -->
-  <header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.86); backdrop-filter: blur(10px); border-bottom: 1px solid #eceeed;">
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.86); backdrop-filter: blur(10px); border-bottom: 1px solid #eceef3;">
     <div style="max-width: 1180px; margin: 0 auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
-      <a href="#top" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: #10201b;">Franciscus De Jong</a>
+      <a href="#top" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: #0f1b33;">Franciscus De Jong</a>
       <nav style="display: flex; align-items: center; gap: 26px;">
-        <a href="#servicos" style="font-weight: 600; font-size: 15px; color: #43524d;">Serviços</a>
-        <!-- <a href="#projetos" style="font-weight: 600; font-size: 15px; color: #43524d;">Projetos</a> -->
-        <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-wa" style="display: inline-flex; align-items: center; gap: 9px; background: #0b6b5b; color: #fff; font-weight: 700; font-size: 15px; padding: 11px 20px; border-radius: 999px; box-shadow: 0 6px 18px -8px rgba(11,107,91,.7); transition: background .2s;">
+        <a href="#servicos" class="nav-link" style="font-weight: 600; font-size: 15px; color: #44506a;">Serviços</a>
+        <a href="#projetos" class="nav-link" style="font-weight: 600; font-size: 15px; color: #44506a;">Projetos</a>
+        <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-wa" style="display: inline-flex; align-items: center; gap: 9px; background: #1a3b7a; color: #fff; font-weight: 700; font-size: 15px; padding: 11px 20px; border-radius: 999px; box-shadow: 0 6px 18px -8px rgba(26,59,122,.7); transition: background .2s;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
           Chamar no WhatsApp
         </a>
@@ -71,41 +130,41 @@
   </header>
 
   <!-- HERO -->
-  <section style="position: relative; background: linear-gradient(180deg,#ffffff 0%,#f4f7f5 100%);">
+  <section style="position: relative; background: linear-gradient(180deg,#ffffff 0%,#f3f6fb 100%);">
     <div class="hero-grid" style="max-width: 1180px; margin: 0 auto; padding: 76px 28px 92px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 60px; align-items: center;">
       <!-- left -->
       <div>
-        <div style="display: inline-flex; align-items: center; gap: 8px; background: #e4f1ec; color: #0b6b5b; font-weight: 700; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;">
-          <span style="width: 7px; height: 7px; border-radius: 50%; background: #16b56a; box-shadow: 0 0 0 3px rgba(22,181,106,.2);"></span>
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: #e7edf8; color: #1a3b7a; font-weight: 700; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: #3d7bf2; box-shadow: 0 0 0 3px rgba(61,123,242,.22);"></span>
           Presença digital que gera autoridade
         </div>
-        <h1 class="h1-hero" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.03; letter-spacing: -.03em; margin: 22px 0 0; color: #0d1b16;">
-          Seu negócio cresce quando o digital<span style="color: #0b6b5b;"> trabalha por você.</span>
+        <h1 class="h1-hero" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.03; letter-spacing: -.03em; margin: 22px 0 0; color: #0b1530;">
+          Seu negócio cresce quando o digital<span style="color: #1a3b7a;"> trabalha por você.</span>
         </h1>
-        <p style="font-size: 18.5px; line-height: 1.6; color: #45554f; max-width: 520px; margin: 24px 0 0;">
-          Crio sites, sistemas e agentes de IA para empresas de <strong style="color:#0d1b16;">Rio de Janeiro - RJ</strong> que querem atrair mais clientes e construir autoridade online, sem precisar entender nada de tecnologia.
+        <p style="font-size: 18.5px; line-height: 1.6; color: #465270; max-width: 520px; margin: 24px 0 0;">
+          Crio sites, sistemas e agentes de IA para empresas de <strong style="color:#0b1530;">Rio de Janeiro - RJ</strong> que querem atrair mais clientes e construir autoridade online, sem precisar entender nada de tecnologia.
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px;">
-          <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-primary" style="display: inline-flex; align-items: center; gap: 10px; background: #0b6b5b; color: #fff; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 14px 30px -12px rgba(11,107,91,.8); transition: background .2s, transform .2s;">
+          <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-primary" style="display: inline-flex; align-items: center; gap: 10px; background: #1a3b7a; color: #fff; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 14px 30px -12px rgba(26,59,122,.8); transition: background .2s, transform .2s;">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
             Falar comigo agora
           </a>
-          <!-- <a href="#projetos" class="hv-ghost" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #0d1b16; font-weight: 700; font-size: 16px; padding: 16px 24px; border-radius: 12px; border: 1.5px solid #d5ddd9; transition: border-color .2s, color .2s;">Ver projetos</a> -->
+          <a href="#projetos" class="hv-ghost" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #0b1530; font-weight: 700; font-size: 16px; padding: 16px 24px; border-radius: 12px; border: 1.5px solid #d4dbe7; transition: border-color .2s, color .2s;">Ver projetos</a>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 22px 30px; margin-top: 38px;">
-          <div style="display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; color: #3a4842;"><span style="color:#0b6b5b;">✓</span> Entrega em dias, não meses</div>
-          <div style="display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; color: #3a4842;"><span style="color:#0b6b5b;">✓</span> Você fala direto comigo</div>
-          <div style="display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; color: #3a4842;"><span style="color:#0b6b5b;">✓</span> Feito pro seu negócio</div>
+          <div style="display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; color: #3a465e;"><span style="color:#1a3b7a;">✓</span> Entrega em dias, não meses</div>
+          <div style="display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; color: #3a465e;"><span style="color:#1a3b7a;">✓</span> Você fala direto comigo</div>
+          <div style="display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; color: #3a465e;"><span style="color:#1a3b7a;">✓</span> Feito pro seu negócio</div>
         </div>
       </div>
 
       <!-- right: simulacao de conversa no whatsapp -->
       <div style="position: relative; display: flex; justify-content: center;">
-        <div style="position: absolute; inset: -8% -4% -4% -4%; background: radial-gradient(60% 55% at 70% 30%, rgba(11,107,91,.22), transparent 70%); filter: blur(6px); animation: softglow 5s ease-in-out infinite;"></div>
-        <div style="position: relative; width: min(340px, 86vw); background: #0b141a; border-radius: 40px; padding: 12px; box-shadow: 0 40px 80px -30px rgba(7,61,52,.55), 0 0 0 1px rgba(0,0,0,.05); animation: floatY 6s ease-in-out infinite;">
+        <div style="position: absolute; inset: -8% -4% -4% -4%; background: radial-gradient(60% 55% at 70% 30%, rgba(26,59,122,.22), transparent 70%); filter: blur(6px); animation: softglow 5s ease-in-out infinite;"></div>
+        <div style="position: relative; width: min(340px, 86vw); background: #0b141a; border-radius: 40px; padding: 12px; box-shadow: 0 40px 80px -30px rgba(15,36,82,.55), 0 0 0 1px rgba(0,0,0,.05); animation: floatY 6s ease-in-out infinite;">
           <div style="border-radius: 30px; overflow: hidden; background: #efe7dd;">
             <div style="display: flex; align-items: center; gap: 11px; background: #075e54; padding: 15px 16px 13px;">
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#25d366,#0b6b5b); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-family: 'Bricolage Grotesque',sans-serif;">S</div>
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#3d6fd1,#1a3b7a); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-family: 'Bricolage Grotesque',sans-serif;">S</div>
               <div style="flex: 1; min-width: 0;">
                 <div style="color: #fff; font-weight: 700; font-size: 15px;">Seu Atendimento</div>
                 <div style="color: #a9d8cf; font-size: 12px; display: flex; align-items: center; gap: 6px;">online agora</div>
@@ -114,27 +173,27 @@
             </div>
             <div style="background: #efe7dd; padding: 18px 14px 14px; display: flex; flex-direction: column; gap: 9px; min-height: 320px;">
               <div style="align-self: center; background: #cfe4dc; color: #4a6b62; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 8px; animation: bubbleIn .5s ease both;">HOJE</div>
-              <div style="align-self: flex-start; max-width: 82%; background: #fff; color: #0d1b16; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: .3s;">
+              <div style="align-self: flex-start; max-width: 82%; background: #fff; color: #0b1530; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: .3s;">
                 Oi! Vocês ainda estão atendendo hoje?
                 <span style="display:block; text-align:right; font-size:10px; color:#8a998f; margin-top:3px;">09:41</span>
               </div>
-              <div style="align-self: flex-end; max-width: 84%; background: #d9fdd3; color: #0d1b16; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 12px 4px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: 1s;">
+              <div style="align-self: flex-end; max-width: 84%; background: #d9fdd3; color: #0b1530; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 12px 4px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: 1s;">
                 Oi! 😊 Estamos sim. Quer que eu já reserve um horário pra você?
                 <span style="display:block; text-align:right; font-size:10px; color:#5aa77e; margin-top:3px;">09:41 ✓✓</span>
               </div>
-              <div style="align-self: flex-start; max-width: 82%; background: #fff; color: #0d1b16; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: 1.7s;">
+              <div style="align-self: flex-start; max-width: 82%; background: #fff; color: #0b1530; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: 1.7s;">
                 Pode ser 15h?
                 <span style="display:block; text-align:right; font-size:10px; color:#8a998f; margin-top:3px;">09:42</span>
               </div>
-              <div style="align-self: flex-end; max-width: 84%; background: #d9fdd3; color: #0d1b16; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 12px 4px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: 2.4s;">
+              <div style="align-self: flex-end; max-width: 84%; background: #d9fdd3; color: #0b1530; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 12px 4px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: 2.4s;">
                 Fechado! Agendei às 15h e te mando um lembrete mais tarde 👍
                 <span style="display:block; text-align:right; font-size:10px; color:#5aa77e; margin-top:3px;">09:42 ✓✓</span>
               </div>
-              <div style="align-self: center; margin-top: 4px; background: #0b6b5b; color: #fff; font-size: 11px; font-weight: 700; padding: 6px 13px; border-radius: 999px; animation: bubbleIn .5s ease both; animation-delay: 3s;">respondido em 4 segundos, sem você fazer nada</div>
+              <div style="align-self: center; margin-top: 4px; background: #1a3b7a; color: #fff; font-size: 11px; font-weight: 700; padding: 6px 13px; border-radius: 999px; animation: bubbleIn .5s ease both; animation-delay: 3s;">respondido em 4 segundos, sem você fazer nada</div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; background: #efe7dd; padding: 10px 12px 12px;">
               <div style="flex: 1; background: #fff; border-radius: 999px; padding: 10px 14px; color: #98a29b; font-size: 13px;">Mensagem</div>
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0b6b5b; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></div>
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #1a3b7a; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></div>
             </div>
           </div>
         </div>
@@ -143,28 +202,28 @@
   </section>
 
   <!-- ANTES x DEPOIS -->
-  <section style="background: #0d1b16; color: #fff;">
+  <section style="background: #0b1530; color: #fff;">
     <div class="sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px;">
       <div style="text-align: center; max-width: 640px; margin: 0 auto;">
-        <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #5fd0b4;">O problema</span>
+        <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #8fb1f7;">O problema</span>
         <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0;">Você reconhece alguma dessas situações?</h2>
-        <p style="font-size: 17px; line-height: 1.6; color: #a9bab3; margin: 18px 0 0;">Quase todo negócio perde cliente pelo mesmo motivo: a parte técnica trava. É exatamente aí que eu entro.</p>
+        <p style="font-size: 17px; line-height: 1.6; color: #a6b2cb; margin: 18px 0 0;">Quase todo negócio perde cliente pelo mesmo motivo: a parte técnica trava. É exatamente aí que eu entro.</p>
       </div>
       <div class="ad-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 52px;">
-        <div style="background: #14261f; border: 1px solid #23372e; border-radius: 20px; padding: 32px;">
+        <div style="background: #13203d; border: 1px solid #22325a; border-radius: 20px; padding: 32px;">
           <div style="display: inline-flex; align-items: center; gap: 8px; color: #f3a3a3; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 22px;">Hoje, sem estrutura</div>
           <div style="display: flex; flex-direction: column; gap: 18px;">
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(240,120,120,.15); color: #f3a3a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✕</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #cdd8d2;">Não tem clareza se seu site gera demanda de clientes pro negócio.</p></div>
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(240,120,120,.15); color: #f3a3a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✕</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #cdd8d2;">Mensagem no WhatsApp fica horas sem resposta e a venda esfria.</p></div>
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(240,120,120,.15); color: #f3a3a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✕</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #cdd8d2;">Agenda, cadastro e pedido tudo no caderno ou espalhado em vários grupos e planilhas.</p></div>
+            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(240,120,120,.15); color: #f3a3a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✕</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #cbd4e6;">Não tem clareza se seu site gera demanda de clientes pro negócio.</p></div>
+            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(240,120,120,.15); color: #f3a3a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✕</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #cbd4e6;">Mensagem no WhatsApp fica horas sem resposta e a venda esfria.</p></div>
+            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(240,120,120,.15); color: #f3a3a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✕</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #cbd4e6;">Agenda, cadastro e pedido tudo no caderno ou espalhado em vários grupos e planilhas.</p></div>
           </div>
         </div>
-        <div style="background: linear-gradient(160deg,#0b6b5b,#073d34); border: 1px solid #127c68; border-radius: 20px; padding: 32px; box-shadow: 0 30px 60px -30px rgba(11,107,91,.9);">
-          <div style="display: inline-flex; align-items: center; gap: 8px; color: #b8f5df; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 22px;">Depois, comigo</div>
+        <div style="background: linear-gradient(160deg,#1a3b7a,#0f2452); border: 1px solid #2b4f94; border-radius: 20px; padding: 32px; box-shadow: 0 30px 60px -30px rgba(26,59,122,.9);">
+          <div style="display: inline-flex; align-items: center; gap: 8px; color: #bfd3ff; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 22px;">Depois, comigo</div>
           <div style="display: flex; flex-direction: column; gap: 18px;">
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✓</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #eafaf4;">Uma página que gera demanda e vendas pro negócio.</p></div>
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✓</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #eafaf4;">Um agente que responde na hora, dia e noite, e não deixa venda escapar.</p></div>
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✓</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #eafaf4;">Um sistema simples pra organizar agenda, clientes e pedidos num lugar só.</p></div>
+            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✓</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #e9effc;">Uma página que gera demanda e vendas pro negócio.</p></div>
+            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✓</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #e9effc;">Um agente que responde na hora, dia e noite, e não deixa venda escapar.</p></div>
+            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✓</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #e9effc;">Um sistema simples pra organizar agenda, clientes e pedidos num lugar só.</p></div>
           </div>
         </div>
       </div>
@@ -172,31 +231,31 @@
   </section>
 
   <!-- SERVIÇOS -->
-  <section id="servicos" style="background: #f4f7f5;">
+  <section id="servicos" style="background: #f3f6fb;">
     <div class="sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px;">
-      <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #0b6b5b;">O que eu faço por você</span>
-      <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0; max-width: 560px; color: #0d1b16;">Três formas de trazer mais resultado pro seu negócio</h2>
+      <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #1a3b7a;">O que eu faço por você</span>
+      <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0; max-width: 560px; color: #0b1530;">Três formas de trazer mais resultado pro seu negócio</h2>
       <div class="svc-grid" style="display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 48px;">
-        <div class="hv-card" style="background: #fff; border: 1px solid #e6ebe8; border-radius: 20px; padding: 30px;">
-          <div style="width: 52px; height: 52px; border-radius: 14px; background: #e4f1ec; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b6b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
+        <div class="hv-card" style="background: #fff; border: 1px solid #e5e9f1; border-radius: 20px; padding: 30px;">
+          <div style="width: 52px; height: 52px; border-radius: 14px; background: #e7edf8; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a3b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
           </div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #0d1b16;">Site ou página que vende</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">Um endereço profissional que aparece no Google e leva quem te acha direto pro seu WhatsApp, pronto pra fechar.</p>
+          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #0b1530;">Site ou página que vende</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4b5872;">Um endereço profissional que aparece no Google e leva quem te acha direto pro seu WhatsApp, pronto pra fechar.</p>
         </div>
-        <div class="hv-card" style="background: #fff; border: 1px solid #e6ebe8; border-radius: 20px; padding: 30px;">
-          <div style="width: 52px; height: 52px; border-radius: 14px; background: #e4f1ec; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b6b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-9 8.5 8.5 8.5 0 01-3.9-.9L3 21l1.9-4.1A8.38 8.38 0 013.5 11 8.5 8.5 0 0112 3a8.5 8.5 0 019 8.5z"/></svg>
+        <div class="hv-card" style="background: #fff; border: 1px solid #e5e9f1; border-radius: 20px; padding: 30px;">
+          <div style="width: 52px; height: 52px; border-radius: 14px; background: #e7edf8; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a3b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-9 8.5 8.5 8.5 0 01-3.9-.9L3 21l1.9-4.1A8.38 8.38 0 013.5 11 8.5 8.5 0 0112 3a8.5 8.5 0 019 8.5z"/></svg>
           </div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #0d1b16;">Agente no WhatsApp</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">Responde seu cliente na hora, dia e noite, tira dúvidas e agenda por você. Nenhuma venda perdida por demora.</p>
+          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #0b1530;">Agente no WhatsApp</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4b5872;">Responde seu cliente na hora, dia e noite, tira dúvidas e agenda por você. Nenhuma venda perdida por demora.</p>
         </div>
-        <div class="hv-card" style="background: #fff; border: 1px solid #e6ebe8; border-radius: 20px; padding: 30px;">
-          <div style="width: 52px; height: 52px; border-radius: 14px; background: #e4f1ec; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b6b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <div class="hv-card" style="background: #fff; border: 1px solid #e5e9f1; border-radius: 20px; padding: 30px;">
+          <div style="width: 52px; height: 52px; border-radius: 14px; background: #e7edf8; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a3b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
           </div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #0d1b16;">Sistema sob medida</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">Agenda, cadastro e controle do seu jeito, num só lugar. Chega de anotar tudo no caderno e perder informação.</p>
+          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #0b1530;">Sistema sob medida</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4b5872;">Agenda, cadastro e controle do seu jeito, num só lugar. Chega de anotar tudo no caderno e perder informação.</p>
         </div>
       </div>
     </div>
@@ -205,32 +264,32 @@
   <!-- PROJETOS -->
   <!-- <section id="projetos" style="background: #fff;">
     <div class="sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px;">
-      <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #0b6b5b;">Projetos</span>
-      <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0; max-width: 560px; color: #0d1b16;">Alguns exemplos do que eu entrego</h2>
-      <p style="font-size: 17px; line-height: 1.6; color: #4c5c56; margin: 18px 0 0; max-width: 620px;">Projetos de demonstração pra você ver o padrão do meu trabalho. Cada um pode virar exatamente a cara do seu negócio.</p>
+      <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #1a3b7a;">Projetos</span>
+      <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0; max-width: 560px; color: #0b1530;">Alguns exemplos do que eu entrego</h2>
+      <p style="font-size: 17px; line-height: 1.6; color: #4b5872; margin: 18px 0 0; max-width: 620px;">Projetos de demonstração pra você ver o padrão do meu trabalho. Cada um pode virar exatamente a cara do seu negócio.</p>
       <div class="proj-grid" style="display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 48px;">
-        <article class="hv-card" style="background: #fff; border: 1px solid #e6ebe8; border-radius: 20px; overflow: hidden;">
-          <div style="aspect-ratio: 16/10; background: linear-gradient(150deg,#0b6b5b,#073d34); display: flex; align-items: flex-end; padding: 16px; color: rgba(255,255,255,.7); font-size: 12.5px; font-weight: 600;"><img src="Images/Site-barbearia.png" style="width:100%; height:100%; object-fit: cover; display: block;"></div>
+        <article class="hv-card" style="background: #fff; border: 1px solid #e5e9f1; border-radius: 20px; overflow: hidden;">
+          <div style="aspect-ratio: 16/10; background: linear-gradient(150deg,#1a3b7a,#0f2452); display: flex; align-items: flex-end; padding: 16px; color: rgba(255,255,255,.7); font-size: 12.5px; font-weight: 600;"><img src="Images/Site-barbearia.png" style="width:100%; height:100%; object-fit: cover; display: block;"></div>
           <div style="padding: 22px 22px 24px;">
-            <span style="display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0b6b5b; background: #e4f1ec; padding: 4px 10px; border-radius: 999px;">Projeto de demonstração</span>
-            <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 14px 0 8px; color: #0d1b16;">Site de barbearia</h3>
-            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4c5c56;">Página com agendamento e botão de WhatsApp, feita pra encher a agenda.</p>
+            <span style="display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1a3b7a; background: #e7edf8; padding: 4px 10px; border-radius: 999px;">Projeto de demonstração</span>
+            <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 14px 0 8px; color: #0b1530;">Site de barbearia</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4b5872;">Página com agendamento e botão de WhatsApp, feita pra encher a agenda.</p>
           </div>
         </article>
-        <article class="hv-card" style="background: #fff; border: 1px solid #e6ebe8; border-radius: 20px; overflow: hidden;">
-          <div style="aspect-ratio: 16/10; background: linear-gradient(150deg,#0e7c69,#0b5647); display: flex; align-items: flex-end; padding: 16px; color: rgba(255,255,255,.7); font-size: 12.5px; font-weight: 600;"><img src="Images/Site-clinica.png" style="width:100%; height:100%; object-fit:cover; display:block;"></div>
+        <article class="hv-card" style="background: #fff; border: 1px solid #e5e9f1; border-radius: 20px; overflow: hidden;">
+          <div style="aspect-ratio: 16/10; background: linear-gradient(150deg,#21468a,#132c60); display: flex; align-items: flex-end; padding: 16px; color: rgba(255,255,255,.7); font-size: 12.5px; font-weight: 600;"><img src="Images/Site-clinica.png" style="width:100%; height:100%; object-fit:cover; display:block;"></div>
           <div style="padding: 22px 22px 24px;">
-            <span style="display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0b6b5b; background: #e4f1ec; padding: 4px 10px; border-radius: 999px;">Projeto de demonstração</span>
-            <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 14px 0 8px; color: #0d1b16;">Site de clínica</h3>
-            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4c5c56;">Institucional com serviços, convênios e captação de contato para o consultório.</p>
+            <span style="display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1a3b7a; background: #e7edf8; padding: 4px 10px; border-radius: 999px;">Projeto de demonstração</span>
+            <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 14px 0 8px; color: #0b1530;">Site de clínica</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4b5872;">Institucional com serviços, convênios e captação de contato para o consultório.</p>
           </div>
         </article>
-        <article class="hv-card" style="background: #fff; border: 1px solid #e6ebe8; border-radius: 20px; overflow: hidden;">
-          <div style="aspect-ratio: 16/10; background: linear-gradient(150deg,#127c68,#0a3f36); display: flex; align-items: flex-end; padding: 16px; color: rgba(255,255,255,.7); font-size: 12.5px; font-weight: 600;"><img src="Images/Site-advocacia.png" style="width:100%; height:100%; object-fit:cover; display:block;"></div>
+        <article class="hv-card" style="background: #fff; border: 1px solid #e5e9f1; border-radius: 20px; overflow: hidden;">
+          <div style="aspect-ratio: 16/10; background: linear-gradient(150deg,#2b4f94,#0d2049); display: flex; align-items: flex-end; padding: 16px; color: rgba(255,255,255,.7); font-size: 12.5px; font-weight: 600;"><img src="Images/Site-advocacia.png" style="width:100%; height:100%; object-fit:cover; display:block;"></div>
           <div style="padding: 22px 22px 24px;">
-            <span style="display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0b6b5b; background: #e4f1ec; padding: 4px 10px; border-radius: 999px;">Projeto de demonstração</span>
-            <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 14px 0 8px; color: #0d1b16;">Site de advocacia</h3>
-            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4c5c56;">Página séria e confiável, com áreas de atuação e contato direto pra consultoria.</p>
+            <span style="display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1a3b7a; background: #e7edf8; padding: 4px 10px; border-radius: 999px;">Projeto de demonstração</span>
+            <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 14px 0 8px; color: #0b1530;">Site de advocacia</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4b5872;">Página séria e confiável, com áreas de atuação e contato direto pra consultoria.</p>
           </div>
         </article>
       </div>
@@ -238,25 +297,25 @@
   </section> -->
 
   <!-- COMO FUNCIONA -->
-  <section style="background: #f4f7f5;">
+  <section style="background: #f3f6fb;">
     <div class="sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px;">
-      <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #0b6b5b;">Como funciona</span>
-      <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0; max-width: 560px; color: #0d1b16;">Simples, do primeiro contato até a entrega</h2>
+      <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #1a3b7a;">Como funciona</span>
+      <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0; max-width: 560px; color: #0b1530;">Simples, do primeiro contato até a entrega</h2>
       <div class="steps-grid" style="display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; position: relative;">
         <div>
-          <div style="width: 46px; height: 46px; border-radius: 12px; background: #0b6b5b; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 20px; margin-bottom: 20px;">1</div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 0 0 9px; color: #0d1b16;">Você me chama no WhatsApp</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">A gente conversa sobre o seu negócio e onde dá pra ganhar mais cliente. Sem termo técnico.</p>
+          <div style="width: 46px; height: 46px; border-radius: 12px; background: #1a3b7a; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 20px; margin-bottom: 20px;">1</div>
+          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 0 0 9px; color: #0b1530;">Você me chama no WhatsApp</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4b5872;">A gente conversa sobre o seu negócio e onde dá pra ganhar mais cliente. Sem termo técnico.</p>
         </div>
         <div>
-          <div style="width: 46px; height: 46px; border-radius: 12px; background: #0b6b5b; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 20px; margin-bottom: 20px;">2</div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 0 0 9px; color: #0d1b16;">Eu monto a proposta</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">Mostro o que faz sentido pro seu momento e combino um valor especial pro primeiro trabalho.</p>
+          <div style="width: 46px; height: 46px; border-radius: 12px; background: #1a3b7a; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 20px; margin-bottom: 20px;">2</div>
+          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 0 0 9px; color: #0b1530;">Eu monto a proposta</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4b5872;">Mostro o que faz sentido pro seu momento e combino um valor especial pro primeiro trabalho.</p>
         </div>
         <div>
-          <div style="width: 46px; height: 46px; border-radius: 12px; background: #0b6b5b; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 20px; margin-bottom: 20px;">3</div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 0 0 9px; color: #0d1b16;">Entrego e acompanho</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">Coloco no ar e fico por perto pra ajustar o que precisar. Você não fica sozinho depois.</p>
+          <div style="width: 46px; height: 46px; border-radius: 12px; background: #1a3b7a; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 20px; margin-bottom: 20px;">3</div>
+          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 0 0 9px; color: #0b1530;">Entrego e acompanho</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4b5872;">Coloco no ar e fico por perto pra ajustar o que precisar. Você não fica sozinho depois.</p>
         </div>
       </div>
     </div>
@@ -266,60 +325,180 @@
   <section style="background: #fff;">
     <div class="about-grid sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start;">
       <div>
-        <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #0b6b5b;">Quem sou</span>
-        <!-- <div class="about-photo" style="margin-top: 24px; width: 100%; aspect-ratio: 1/1; border-radius: 20px; background: linear-gradient(150deg,#0b6b5b,#073d34); display: flex; align-items: flex-end; padding: 18px; color: rgba(255,255,255,.65); font-size: 13px; font-weight: 600;">[PLACEHOLDER: sua foto aqui]</div>
-      </div> -->
+        <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #1a3b7a;">Quem sou</span>
+        <!-- <div class="about-photo" style="margin-top: 24px; width: 100%; aspect-ratio: 1/1; border-radius: 20px; background: linear-gradient(150deg,#1a3b7a,#0f2452); display: flex; align-items: flex-end; padding: 18px; color: rgba(255,255,255,.65); font-size: 13px; font-weight: 600;">[PLACEHOLDER: sua foto aqui]</div> -->
+        <p class="about-quote" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; letter-spacing: -.02em; color: #1a3b7a; margin: 22px 0 0; padding-left: 20px; border-left: 4px solid #1a3b7a;">“Cliente que espera, esfria. Meu trabalho é fazer o seu negócio responder primeiro.”</p>
+      </div>
       <div>
-        <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; margin: 0; color: #0d1b16;">Sou  Franciscus De Jong, do Rio de Janeiro - RJ.</h2>
-        <p style="font-size: 17.5px; line-height: 1.65; color: #45554f; margin: 22px 0 0;">Comecei a trabalhar com tecnologia por um motivo simples: ajudar dono de negócio a vender mais e perder menos tempo com tarefa manual. Não gosto de complicar.</p>
-        <p style="font-size: 17.5px; line-height: 1.65; color: #45554f; margin: 18px 0 0;">Meu trabalho é resolver um problema concreto do seu negócio e deixar a parte técnica comigo. Se você topar, o primeiro passo é uma conversa rápida no WhatsApp, sem compromisso.</p>
-        <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-wa" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; background: #0b6b5b; color: #fff; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 12px; transition: background .2s;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
-          Conversar comigo
+        <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; margin: 0; color: #0b1530;">Me chamo Franciscus De Jong.</h2>
+        <p style="font-size: 19px; line-height: 1.55; font-weight: 600; color: #0b1530; margin: 16px 0 0;">Trabalho com desenvolvimento web e crio soluções automatizadas com IA. Na prática: seu negócio atende, responde e vende <span style="color: #1a3b7a;">mesmo quando você está ocupado.</span></p>
+        <p style="font-size: 17.5px; line-height: 1.65; color: #465270; margin: 18px 0 0;">Enquanto você atende, entrega e resolve o dia a dia, tem cliente procurando o seu serviço no Google e mandando mensagem no WhatsApp. Se ninguém responde na hora, ele fecha com o concorrente. É exatamente essa venda escapando que eu ajudo você a recuperar.</p>
+        <ul style="list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-direction: column; gap: 14px;">
+          <li style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.55; color: #465270;"><span style="flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: #e7edf8; color: #1a3b7a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">✓</span><span><strong style="color: #0b1530;">Sou do Rio e falo a sua língua.</strong> Nada de termo técnico: você entende cada passo do projeto.</span></li>
+          <li style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.55; color: #465270;"><span style="flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: #e7edf8; color: #1a3b7a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">✓</span><span><strong style="color: #0b1530;">Penso como dono de negócio.</strong> Antes de desenhar qualquer tela, quero entender como você ganha dinheiro.</span></li>
+          <li style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.55; color: #465270;"><span style="flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: #e7edf8; color: #1a3b7a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">✓</span><span><strong style="color: #0b1530;">Tecnologia que trabalha 24 horas.</strong> Sites e agentes de IA que atendem seu cliente de madrugada, no domingo e no feriado.</span></li>
+        </ul>
+        <p style="font-size: 17.5px; line-height: 1.6; font-weight: 600; color: #0b1530; margin: 28px 0 0;">A pergunta não é se você precisa estar no digital. É quantos clientes você está perdendo enquanto não está.</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 26px;">
+          <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-wa" style="display: inline-flex; align-items: center; gap: 10px; background: #1a3b7a; color: #fff; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 12px; transition: background .2s;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
+            Quero vender mais
+          </a>
+          <a href="#projetos" style="font-weight: 700; font-size: 15.5px; color: #1a3b7a;">Ver projetos já realizados →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS JÁ REALIZADOS -->
+  <section id="projetos" style="background: #f3f6fb;">
+    <div class="sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px;">
+      <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #1a3b7a;">Portfólio</span>
+      <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0; max-width: 560px; color: #0b1530;">Projetos já realizados</h2>
+      <p style="font-size: 17px; line-height: 1.6; color: #4b5872; margin: 18px 0 0; max-width: 620px;">Sites que já estão no ar, feitos para negócios do Rio. Toque em um projeto para abrir o site.</p>
+      <div class="done-grid">
+        <a class="done-card" href="https://alegria-dos-pets.vercel.app/" target="_blank" rel="noopener">
+          <div class="done-shot" aria-hidden="true" style="--bg: #FFF8E6; --ink: #22142F; --accent: #EDB61C; --btn: #C2185B; --btn-ink: #fff;">
+            <div class="done-bar"><i></i><i></i><i></i><span>alegria-dos-pets.vercel.app</span></div>
+            <div class="done-hero">
+              <span class="done-eyebrow">Black Friday &amp; Natal</span>
+              <span class="done-name">Alegria dos Pets</span>
+              <span class="done-line">Banho e tosa em Laranjeiras</span>
+              <span class="done-pill">Agendar no WhatsApp</span>
+            </div>
+            <div class="done-print" style="background-image: url('https://dejongtech-portfolio-prints.vercel.app/prints/alegria-dos-pets.webp');"></div>
+          </div>
+          <div class="done-body">
+            <span class="done-tag">Pet shop · Laranjeiras, RJ</span>
+            <h3>Alegria dos Pets</h3>
+            <p>Landing page de banho e tosa com campanha de Black Friday e Natal, vídeo do serviço e agendamento direto no WhatsApp.</p>
+            <span class="done-link">Ver site no ar <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+        </a>
+        <a class="done-card" href="https://charlotte-lopes-guia-de-turismo.vercel.app/" target="_blank" rel="noopener">
+          <div class="done-shot" aria-hidden="true" style="--bg: #0F252C; --ink: #F4F1EA; --accent: rgba(255,255,255,.10); --btn: #F4F1EA; --btn-ink: #0F252C;">
+            <div class="done-bar"><i></i><i></i><i></i><span>charlotte-lopes-guia-de-turismo.vercel.app</span></div>
+            <div class="done-hero">
+              <span class="done-eyebrow">Guia credenciada · Cadastur</span>
+              <span class="done-name">Charlotte Lopes</span>
+              <span class="done-line">Passeios privativos pelo Rio</span>
+              <span class="done-pill">Ver passeios</span>
+            </div>
+            <div class="done-print" style="background-image: url('https://dejongtech-portfolio-prints.vercel.app/prints/charlotte-lopes.webp');"></div>
+          </div>
+          <div class="done-body">
+            <span class="done-tag">Guia de turismo · Rio de Janeiro</span>
+            <h3>Charlotte Lopes</h3>
+            <p>Site de guia credenciada no Cadastur, com passeios pelo Cristo, Pão de Açúcar e Maracanã e pacotes de fim de ano.</p>
+            <span class="done-link">Ver site no ar <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+        </a>
+        <a class="done-card" href="https://erica-chen.vercel.app/" target="_blank" rel="noopener">
+          <div class="done-shot" aria-hidden="true" style="--bg: #004B23; --ink: #F2F7F3; --accent: rgba(255,255,255,.10); --btn: #F2F7F3; --btn-ink: #004B23;">
+            <div class="done-bar"><i></i><i></i><i></i><span>erica-chen.vercel.app</span></div>
+            <div class="done-hero">
+              <span class="done-eyebrow">Tours em mandarim</span>
+              <span class="done-name">Erica Chen</span>
+              <span class="done-line">Tours exclusivos e transfers no Rio</span>
+              <span class="done-pill">Reservar tour</span>
+            </div>
+            <div class="done-print" style="background-image: url('https://dejongtech-portfolio-prints.vercel.app/prints/erica-chen.webp');"></div>
+          </div>
+          <div class="done-body">
+            <span class="done-tag">Tours e transfers · Rio de Janeiro</span>
+            <h3>Erica Chen</h3>
+            <p>Página de tours exclusivos em mandarim, com roteiros sob medida para famílias e executivos e transfers do aeroporto.</p>
+            <span class="done-link">Ver site no ar <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+        </a>
+        <a class="done-card" href="https://amigo-meu-pet.vercel.app/" target="_blank" rel="noopener">
+          <div class="done-shot" aria-hidden="true" style="--bg: #F3F9FA; --ink: #16303A; --accent: #FFC83D; --btn: #0C6B73; --btn-ink: #fff;">
+            <div class="done-bar"><i></i><i></i><i></i><span>amigo-meu-pet.vercel.app</span></div>
+            <div class="done-hero">
+              <span class="done-eyebrow">Banho, tosa e vet</span>
+              <span class="done-name">Amigo Meu Pet</span>
+              <span class="done-line">Muito carinho pro seu pet</span>
+              <span class="done-pill">15% no 1º banho</span>
+            </div>
+            <div class="done-print" style="background-image: url('https://dejongtech-portfolio-prints.vercel.app/prints/amigo-meu-pet.webp');"></div>
+          </div>
+          <div class="done-body">
+            <span class="done-tag">Pet shop · Rio de Janeiro</span>
+            <h3>Amigo Meu Pet</h3>
+            <p>Landing page com banho e tosa, veterinário, hotelzinho e táxi dog, e cupom de 15% no primeiro banho pelo WhatsApp.</p>
+            <span class="done-link">Ver site no ar <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
         </a>
       </div>
     </div>
   </section>
 
   <!-- CTA FINAL -->
-  <section style="background: linear-gradient(160deg,#0b6b5b,#073d34); color: #fff;">
+  <section style="background: linear-gradient(160deg,#1a3b7a,#0f2452); color: #fff;">
     <div style="max-width: 760px; margin: 0 auto; padding: 92px 28px; text-align: center;">
       <h2 class="cta-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 42px; line-height: 1.08; letter-spacing: -.02em; margin: 0;">Vamos conversar sobre como usar tecnologia pra vender mais sem mais esforço?</h2>
-      <p style="font-size: 18px; line-height: 1.6; color: #c8e8de; margin: 20px 0 0;">Me chama no WhatsApp. A conversa é rápida, sem compromisso, e você já sai com um caminho claro do que dá pra melhorar.</p>
-      <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-lift" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; background: #fff; color: #073d34; font-weight: 700; font-size: 17px; padding: 17px 30px; border-radius: 12px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.5); transition: transform .2s;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="#073d34"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
+      <p style="font-size: 18px; line-height: 1.6; color: #c8d5f0; margin: 20px 0 0;">Me chama no WhatsApp. A conversa é rápida, sem compromisso, e você já sai com um caminho claro do que dá pra melhorar.</p>
+      <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-lift" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; background: #fff; color: #0f2452; font-weight: 700; font-size: 17px; padding: 17px 30px; border-radius: 12px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.5); transition: transform .2s;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#0f2452"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
         Falar comigo no WhatsApp
       </a>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer style="background: #0b141a; color: #cdd8d2;">
+  <footer style="background: #0a1226; color: #cbd4e6;">
     <div style="max-width: 1180px; margin: 0 auto; padding: 52px 28px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-start;">
       <div style="max-width: 340px;">
         <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #fff;">Franciscus De Jong</div>
-        <p style="margin: 12px 0 0; font-size: 14.5px; line-height: 1.6; color: #8fa39b;">Sites, agentes de WhatsApp e sistemas sob medida para negócios do Rio de Janeiro - RJ.</p>
+        <p style="margin: 12px 0 0; font-size: 14.5px; line-height: 1.6; color: #8f9cb6;">Sites, agentes de WhatsApp e sistemas sob medida para negócios do Rio de Janeiro - RJ.</p>
       </div>
       <div style="display: flex; gap: 40px;">
         <div style="display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5e716a;">Contato</span>
-          <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-white" style="color: #cdd8d2; font-size: 14.5px; transition: color .2s;">WhatsApp</a>
-          <a href="mailto:arnoud90@yahoo.com.br" class="hv-white" style="color: #cdd8d2; font-size: 14.5px; transition: color .2s;">E-mail</a>
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5e6b85;">Contato</span>
+          <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-white" style="color: #cbd4e6; font-size: 14.5px; transition: color .2s;">WhatsApp</a>
+          <a href="mailto:arnoud90@yahoo.com.br" class="hv-white" style="color: #cbd4e6; font-size: 14.5px; transition: color .2s;">E-mail</a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5e716a;">Onde atuo</span>
-          <span style="color: #cdd8d2; font-size: 14.5px;">Rio de Janeiro - RJ</span>
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5e6b85;">Onde atuo</span>
+          <span style="color: #cbd4e6; font-size: 14.5px;">Rio de Janeiro - RJ</span>
         </div>
       </div>
     </div>
-    <div style="border-top: 1px solid #1c2a24;"><div style="max-width: 1180px; margin: 0 auto; padding: 18px 28px; font-size: 13px; color: #5e716a;">© Franciscus De Jong. Feito pra vender mais no digital.</div></div>
+    <div style="border-top: 1px solid #1c2740;"><div style="max-width: 1180px; margin: 0 auto; padding: 18px 28px; font-size: 13px; color: #5e6b85;">© Franciscus De Jong. Feito pra vender mais no digital.</div></div>
   </footer>
 
   <!-- FLOAT WHATSAPP -->
-  <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-lift" aria-label="Falar no WhatsApp" style="position: fixed; right: 22px; bottom: 22px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; background: #25d366; color: #073d34; font-weight: 700; font-size: 15px; padding: 13px 20px; border-radius: 999px; box-shadow: 0 14px 30px -8px rgba(37,211,102,.7); transition: transform .2s;">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="#073d34"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
+  <a href="https://wa.me/5521996452593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-lift" aria-label="Falar no WhatsApp" style="position: fixed; right: 22px; bottom: 22px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; background: #25d366; color: #0f2452; font-weight: 700; font-size: 15px; padding: 13px 20px; border-radius: 999px; box-shadow: 0 14px 30px -8px rgba(37,211,102,.7); transition: transform .2s;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#0f2452"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
     WhatsApp
   </a>
 </div>
+<script>
+(function () {
+  var cards = document.querySelectorAll('.done-card');
+  if (!cards.length || !('IntersectionObserver' in window)) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    document.documentElement.classList.add('js');
+    var reveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var i = Array.prototype.indexOf.call(cards, e.target);
+        setTimeout(function () { e.target.classList.add('in'); }, (i % 2) * 110);
+        reveal.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(function (c) { reveal.observe(c); });
+  }
+  // celular/tablet: o card que passa pelo meio da tela ganha o mesmo destaque do mouse
+  if (window.matchMedia('(hover: none)').matches) {
+    var center = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('is-active', e.isIntersecting); });
+    }, { rootMargin: '-42% 0px -42% 0px' });
+    cards.forEach(function (c) { center.observe(c); });
+    document.addEventListener('touchstart', function () {}, { passive: true });
+  }
+})();
+</script>
 </body>
 </html>
