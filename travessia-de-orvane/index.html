@@ -1,6 +1,11 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Travessia de Orvane</title>
 <meta name="claude:search" content="Página de scrollytelling em português com filme 3D realista em quadros, controlado pela rolagem. A pessoa atravessa em um plano contínuo uma vila no lago, uma floresta de bétulas, um mar congelado com navio e baleia, e no fim toca um sino de bronze ao nascer do sol. Conto de fantasia original.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Faz noventa noites que o sol não nasce neste vale. Atravesse o gelo e toque o sino.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://djong90.github.io/portfolio/travessia-de-orvane/">
+<meta property="og:title" content="Travessia de Orvane"><meta property="og:description" content="Faz noventa noites que o sol não nasce neste vale. Atravesse o gelo e toque o sino.">
+<meta property="og:image" content="https://djong90.github.io/portfolio/travessia-de-orvane/previa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fbf1e2;--noite:#0b121c;--brasa:#ffb469}
@@ -9,6 +14,7 @@ body{margin:0;background:var(--noite);color:var(--ink);font:500 18px/1.5 "Alegre
 h1,h2{font:400 clamp(38px,5.6vw,64px)/1.02 "IM Fell English",Georgia,serif;margin:0 0 12px;text-wrap:balance}
 h1{font-size:clamp(50px,9vw,108px)}
 p{margin:0 0 10px;max-width:46ch;text-wrap:pretty}
+#sino h2,#sino p{text-shadow:0 1px 14px #150d08cc}
 #palco{display:none}
 section{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
 section>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -35,7 +41,9 @@ section::after{content:"";position:absolute;inset:35% 0 0;background:linear-grad
 #rota{position:fixed;z-index:4;left:0;bottom:0;height:4px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--brasa)}
 button{font:700 19px "Alegreya Sans",system-ui,sans-serif;min-height:52px;padding:0 28px;margin:8px 0 14px;border:0;border-radius:3px;background:var(--brasa);color:#2a1406;cursor:pointer}
 button:hover{background:#ffd0a0}:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.mini{font-size:15px;margin:0}.mini a{color:inherit;display:inline-block;padding:10px 0}
+.mini{font-size:15px;margin:0;max-width:none}.mini a{color:inherit;display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
+#sino .fala::before{content:"";position:absolute;z-index:-1;left:0;bottom:0;width:100vw;height:64%;background:linear-gradient(transparent,#150d0885 26%,#150d08c0 55%,#150d08e6)}
+@media(max-height:500px) and (orientation:landscape){h1{font-size:46px}h2{font-size:34px;margin-bottom:6px}.fala{padding-bottom:22px}.fala p{font-size:16px;margin-bottom:6px}#sino .fala::before{height:100%;background:linear-gradient(90deg,#150d08d9 34%,transparent 56%)}#sino .fala{max-width:430px}button{min-height:46px;margin:4px 0}}
 </style></head><body>
 <div id="palco" aria-hidden="true"><canvas id="mundo" width="1024" height="576"></canvas><div id="luz"></div><div id="sombra"></div></div><main>
 <section id="capa" data-t="0 .05"><img src="cena0.jpg" alt="Vila de palafitas com janelas acesas em um lago ao anoitecer"><div class="fala"><h1>Travessia de Orvane</h1><p>Faz noventa noites que o sol não nasce neste vale. Alguém precisa atravessar o gelo e tocar o sino. Hoje é você.</p><p class="dica">Deslize para cima para partir</p></div></section>
@@ -43,7 +51,7 @@ button:hover{background:#ffd0a0}:focus-visible{outline:3px solid #fff;outline-of
 <section id="mata" data-t=".3 .44"><img src="cena2.jpg" loading="lazy" alt="Lanternas acesas em uma floresta de bétulas com neve"><div class="fala"><h2>Alguém deixou lanternas</h2><p>Quatro, uma para cada sineira que veio antes. A última ainda está quente.</p></div></section>
 <section id="gelo" data-t=".52 .565"><img src="cena3.jpg" loading="lazy" alt="Navio inclinado, preso em um mar congelado"><div class="fala"><h2>O navio parou no meio da frase</h2><p>O mar congelou tão depressa que as velas ficaram abertas. Pise nas partes brancas. As escuras são fundas.</p></div></section>
 <section id="baleia" data-t=".6 .67"><img src="cena4.jpg" loading="lazy" alt="Silhueta de uma baleia sob o gelo rachado"><div class="fala"><h2>Não olhe só para cima</h2><p>Foi ela que calou o sino. Cada manhã derrete um pouco do teto dela. Combine uma noite por ano, a mais longa, e ela deixa você passar.</p></div></section>
-<section id="sino" data-t="1 1"><img src="cena5.jpg" loading="lazy" alt="Sino de bronze entre dois mourões, com o sol no horizonte"><div class="fala"><h2 id="tit">Falta só um toque</h2><p id="fim" role="status">O bronze está frio e a corda está na sua mão.</p><button id="tocar" type="button">Tocar o sino</button><p class="mini"><a href="#capa">Atravessar de novo</a> · História e cenários originais em 3D</p></div></section>
+<section id="sino" data-t="1 1"><img src="cena5.jpg" loading="lazy" alt="Sino de bronze entre dois mourões, com o sol no horizonte"><div class="fala"><h2 id="tit">Falta só um toque</h2><p id="fim" role="status">O bronze está frio e a corda está na sua mão.</p><button id="tocar" type="button">Tocar o sino</button><p class="mini"><a href="https://wa.me/5521996452593?text=Oi%21%20Vi%20a%20Travessia%20de%20Orvane%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio.">Quero uma página assim</a><a href="../">Ver o portfólio</a><a href="#capa">Atravessar de novo</a></p></div></section>
 </main><div id="rota" aria-hidden="true"></div>
 <script>{
 const $=i=>document.getElementById(i),root=document.documentElement,secs=[...document.querySelectorAll('section')],ULT=95;
