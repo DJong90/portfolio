@@ -14,6 +14,7 @@ Landing page editorial que conta, em forma de diário, a viagem de uma sineira p
 - Cards empilhados que recuam quando o próximo chega
 - No celular, cada deslize encaixa o próximo card por cima do anterior
 - Paralaxe nas fotos de tela cheia
+- A última cena amanhece quando chega à tela
 
 Com "reduzir movimento" ativado, ou se as bibliotecas não carregarem, a página aparece sem animações e com todo o conteúdo.
 
@@ -28,7 +29,7 @@ As bibliotecas e as fontes vêm de CDN, então a página precisa de internet par
 
 ## Como adaptar
 
-1. Troque os arquivos `foto_*.jpg` por imagens de 1600 × 900 com os mesmos nomes.
+1. Troque os arquivos `foto_*.jpg` por imagens de 1600 × 900 e as `pe_*.jpg` (celular) por imagens de 800 × 1600, com os mesmos nomes.
 2. Edite os textos no `index.html`.
 3. Mude as cores em `:root`, no início do arquivo.
 

@@ -17,7 +17,7 @@ p{margin:0 0 10px;max-width:46ch;text-wrap:pretty}
 #sino h2,#sino p{text-shadow:0 1px 14px #150d08cc}
 #palco{display:none}
 section{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-section>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 section::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#070c14e0)}
 .fala{position:relative;z-index:2;padding:0 clamp(20px,6vw,96px) clamp(44px,9vh,96px);width:min(820px,100%)}
 /* .filme = a rolagem conduz os quadros do filme; sem js ou com movimento reduzido ficam as fotos */
@@ -27,7 +27,7 @@ section::after{content:"";position:absolute;inset:35% 0 0;background:linear-grad
 #sombra{background:linear-gradient(#070c1400 38%,#070c14d9)}
 .filme section{display:block;overflow:visible;height:230vh;margin-bottom:12vh}
 .filme section:last-of-type{height:150vh;margin:0}
-.filme section>img,.filme section::after{display:none}
+.filme section picture,.filme section::after{display:none}
 .filme .fala{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
 .dica{display:none}
 @media(pointer:coarse),(max-width:760px){
@@ -42,70 +42,84 @@ section::after{content:"";position:absolute;inset:35% 0 0;background:linear-grad
 button{font:700 19px "Alegreya Sans",system-ui,sans-serif;min-height:52px;padding:0 28px;margin:8px 0 14px;border:0;border-radius:3px;background:var(--brasa);color:#2a1406;cursor:pointer}
 button:hover{background:#ffd0a0}:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .mini{font-size:15px;margin:0;max-width:none}.mini a{color:inherit;display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
-#sino .fala::before{content:"";position:absolute;z-index:-1;left:0;bottom:0;width:100vw;height:64%;background:linear-gradient(transparent,#150d0885 26%,#150d08c0 55%,#150d08e6)}
-@media(max-height:500px) and (orientation:landscape){h1{font-size:46px}h2{font-size:34px;margin-bottom:6px}.fala{padding-bottom:22px}.fala p{font-size:16px;margin-bottom:6px}#sino .fala::before{height:100%;background:linear-gradient(90deg,#150d08d9 34%,transparent 56%)}#sino .fala{max-width:430px}button{min-height:46px;margin:4px 0}}
+#sino .fala::before,#sino .fala::after{content:"";position:absolute;z-index:-1;left:0;bottom:0;width:100vw;height:64%;--c:#070c14;background:linear-gradient(transparent,color-mix(in srgb,var(--c) 52%,transparent) 26%,color-mix(in srgb,var(--c) 75%,transparent) 55%,color-mix(in srgb,var(--c) 90%,transparent));transition:opacity 4s}
+#sino .fala::after{--c:#150d08;opacity:0}.dia #sino .fala::after{opacity:1}.dia #sino .fala::before{opacity:0}
+@media(min-width:761px){#sino .fala::before,#sino .fala::after{height:100%;background:radial-gradient(70% 95% at 0 100%,color-mix(in srgb,var(--c) 88%,transparent) 25%,transparent)}}
+@media(max-height:500px) and (orientation:landscape){h1{font-size:46px}h2{font-size:34px;margin-bottom:6px}.fala{padding-bottom:22px}.fala p{font-size:16px;margin-bottom:6px}#sino .fala::before,#sino .fala::after{height:100%;background:linear-gradient(90deg,var(--c) 30%,transparent 56%)}#sino .fala{max-width:430px}button{min-height:46px;margin:4px 0}}
 </style></head><body>
 <div id="palco" aria-hidden="true"><canvas id="mundo" width="1024" height="576"></canvas><div id="luz"></div><div id="sombra"></div></div><main>
-<section id="capa" data-t="0 .05"><img src="cena0.jpg" alt="Vila de palafitas com janelas acesas em um lago ao anoitecer"><div class="fala"><h1>Travessia de Orvane</h1><p>Faz noventa noites que o sol não nasce neste vale. Alguém precisa atravessar o gelo e tocar o sino. Hoje é você.</p><p class="dica">Deslize para cima para partir</p></div></section>
-<section id="lago" data-t=".09 .2"><img src="cena1.jpg" loading="lazy" alt="O barco passa entre as casas iluminadas"><div class="fala"><h2>A vila guarda as velas</h2><p>As janelas ainda estão acesas porque ninguém aqui quer ser o primeiro a dormir. Passe devagar. Eles estão olhando.</p></div></section>
-<section id="mata" data-t=".3 .44"><img src="cena2.jpg" loading="lazy" alt="Lanternas acesas em uma floresta de bétulas com neve"><div class="fala"><h2>Alguém deixou lanternas</h2><p>Quatro, uma para cada sineira que veio antes. A última ainda está quente.</p></div></section>
-<section id="gelo" data-t=".52 .565"><img src="cena3.jpg" loading="lazy" alt="Navio inclinado, preso em um mar congelado"><div class="fala"><h2>O navio parou no meio da frase</h2><p>O mar congelou tão depressa que as velas ficaram abertas. Pise nas partes brancas. As escuras são fundas.</p></div></section>
-<section id="baleia" data-t=".6 .67"><img src="cena4.jpg" loading="lazy" alt="Silhueta de uma baleia sob o gelo rachado"><div class="fala"><h2>Não olhe só para cima</h2><p>Foi ela que calou o sino. Cada manhã derrete um pouco do teto dela. Combine uma noite por ano, a mais longa, e ela deixa você passar.</p></div></section>
-<section id="sino" data-t="1 1"><img src="cena5.jpg" loading="lazy" alt="Sino de bronze entre dois mourões, com o sol no horizonte"><div class="fala"><h2 id="tit">Falta só um toque</h2><p id="fim" role="status">O bronze está frio e a corda está na sua mão.</p><button id="tocar" type="button">Tocar o sino</button><p class="mini"><a href="https://wa.me/5521996452593?text=Oi%21%20Vi%20a%20Travessia%20de%20Orvane%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio.">Quero uma página assim</a><a href="../">Ver o portfólio</a><a href="#capa">Atravessar de novo</a></p></div></section>
+<section id="capa" data-t="0 .05"><picture><source media="(max-aspect-ratio:3/4)" srcset="pe/000.webp"><img src="cena0.jpg" alt="Vila de palafitas com janelas acesas em um lago ao anoitecer"></picture><div class="fala"><h1>Travessia de Orvane</h1><p>Faz noventa noites que o sol não nasce neste vale. Alguém precisa atravessar o gelo e tocar o sino. Hoje é você.</p><p class="dica">Deslize para cima para partir</p></div></section>
+<section id="lago" data-t=".09 .2" data-parada=".088"><picture><source media="(max-aspect-ratio:3/4)" srcset="pe/009.webp"><img src="cena1.jpg" loading="lazy" alt="O barco passa entre as casas iluminadas"></picture><div class="fala"><h2>A vila guarda as velas</h2><p>As janelas ainda estão acesas porque ninguém aqui quer ser o primeiro a dormir. Passe devagar. Eles estão olhando.</p></div></section>
+<section id="mata" data-t=".3 .44"><picture><source media="(max-aspect-ratio:3/4)" srcset="pe/026.webp"><img src="cena2.jpg" loading="lazy" alt="Lanternas acesas em uma floresta de bétulas com neve"></picture><div class="fala"><h2>Alguém deixou lanternas</h2><p>Quatro, uma para cada sineira que veio antes. A última ainda está quente.</p></div></section>
+<section id="gelo" data-t=".52 .565"><picture><source media="(max-aspect-ratio:3/4)" srcset="pe/038.webp"><img src="cena3.jpg" loading="lazy" alt="Navio inclinado, preso em um mar congelado"></picture><div class="fala"><h2>O navio parou no meio da frase</h2><p>O mar congelou tão depressa que as velas ficaram abertas. Pise nas partes brancas. As escuras são fundas.</p></div></section>
+<section id="baleia" data-t=".6 .67"><picture><source media="(max-aspect-ratio:3/4)" srcset="pe/045.webp"><img src="cena4.jpg" loading="lazy" alt="Silhueta de uma baleia sob o gelo rachado"></picture><div class="fala"><h2>Não olhe só para cima</h2><p>Foi ela que calou o sino. Cada manhã derrete um pouco do teto dela. Combine uma noite por ano, a mais longa, e ela deixa você passar.</p></div></section>
+<section id="sino" data-t="1 1"><picture><source media="(max-aspect-ratio:3/4)" srcset="pe/071.webp"><img src="cena5.jpg" loading="lazy" alt="Sino de bronze entre dois mourões, antes do amanhecer"></picture><div class="fala"><h2 id="tit">Falta só um toque</h2><p id="fim" role="status">O bronze está frio e a corda está na sua mão.</p><button id="tocar" type="button">Tocar o sino</button><p class="mini"><a href="https://wa.me/5521996452593?text=Oi%21%20Vi%20a%20Travessia%20de%20Orvane%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio.">Quero uma página assim</a><a href="../">Ver o portfólio</a><a href="#capa">Atravessar de novo</a></p></div></section>
 </main><div id="rota" aria-hidden="true"></div>
 <script>{
-const $=i=>document.getElementById(i),root=document.documentElement,secs=[...document.querySelectorAll('section')],ULT=95;
-const calmo=matchMedia('(prefers-reduced-motion:reduce)'),toque=matchMedia('(pointer:coarse),(max-width:760px)'),ctx=$('mundo').getContext('2d',{alpha:false});
-let atual=0,alvo=0,vel=0,antes=0,quadro=0,pontos=[],pedido=0,sinos=[],badalando=0,ac;const filme=[];
+const $=i=>document.getElementById(i),root=document.documentElement,secs=[...document.querySelectorAll('section')];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)'),toque=matchMedia('(pointer:coarse),(max-width:760px)'),empe=matchMedia('(max-aspect-ratio:3/4)'),ctx=$('mundo').getContext('2d',{alpha:false});
+// dois filmes: deitado para telas largas, em pe para o celular (t0 = onde o filme comeca)
+const DEITADO={pasta:'filme',n:96,t0:0,w:1024,h:576,noite:'sino/n',dia:'sino/d',s:17},EMPE={pasta:'pe',n:72,t0:.02,w:540,h:1080,noite:'sino/pn',dia:'sino/pd',s:13};
+let F=DEITADO,ULT=95,dia=0,atual=0,alvo=0,vel=0,antes=0,quadro=0,pontos=[],pedido=0,sinos=[],badalando=0,ac,filme=[];
 const abre=u=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>ok(m);m.onerror=no;m.src=u});
 function medir(){ // pares rolagem -> quadro do filme
-  pontos=secs.flatMap(s=>{const [a,b]=s.dataset.t.split(' ').map(Number),y=s.offsetTop;if(toque.matches)return[[y,(a+b)/2]];return[[y,a],[y+s.offsetHeight-innerHeight,b]]});mover()}
+  pontos=secs.flatMap(s=>{const [a,b]=s.dataset.t.split(' ').map(Number),y=s.offsetTop;if(toque.matches)return[[y,+(s.dataset.parada||(a+b)/2)]];return[[y,a],[y+s.offsetHeight-innerHeight,b]]});mover()}
 function mover(){
   const y=scrollY,i=pontos.findIndex(p=>p[0]>y);let t;
   if(i<0)t=pontos.at(-1)[1];else if(!i)t=pontos[0][1];
   else{const [a,b]=[pontos[i-1],pontos[i]];t=a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]||1)}
-  alvo=Math.round(t*ULT); // para sempre num quadro inteiro, nitido
+  alvo=Math.round(Math.max(0,(t-F.t0)/(1-F.t0))*ULT); // para sempre num quadro inteiro, nitido
   $('rota').style.transform=`scaleX(${Math.min(1,y/Math.max(1,root.scrollHeight-innerHeight))})`;
-  if(badalando&&alvo<ULT-1){badalando=0;$('luz').style.opacity=0}
+  if(dia&&alvo<ULT-1)anoitece();
   if(toque.matches)secs.forEach(s=>{s.querySelector('.fala').style.opacity=Math.max(0,1-Math.abs(s.offsetTop-y)/(s.offsetHeight*.55))});
-  if(!quadro&&!badalando){antes=0;quadro=requestAnimationFrame(passo)}}
+  if(!quadro&&!dia){antes=0;quadro=requestAnimationFrame(passo)}}
 // guarda decodificados so os quadros vizinhos: evita engasgo sem encher a memoria do celular
 const prontos=new Map;
 function adianta(){if(!window.createImageBitmap)return;const c=Math.round(atual),r=alvo>=atual?1:-1;
   for(const [i,b] of prontos)if(Math.abs(i-c)>22){b?.close?.();prontos.delete(i)}
   for(let d=0;d<=14;d++){const i=c+d*r;if(filme[i]&&!prontos.has(i)){prontos.set(i,null);createImageBitmap(filme[i]).then(b=>prontos.has(i)?prontos.set(i,b):b.close(),()=>{})}}}
 function perto(i){if(prontos.get(i))return prontos.get(i);for(let d=0;d<=ULT;d++){if(filme[i-d])return filme[i-d];if(filme[i+d])return filme[i+d]}}
-function pinta(m,z,a){if(!m)return;const w=1024*z,h=576*z;ctx.globalAlpha=a;ctx.drawImage(m,(1024-w)/2,(576-h)*.55,w,h)}
-function desenha(q){const i=Math.floor(q),f=q-i,k=i<50?.05:.02;
+function pinta(m,z,a){if(!m)return;const w=F.w*z,h=F.h*z;ctx.globalAlpha=a;ctx.drawImage(m,(F.w-w)/2,(F.h-h)*(F===EMPE?.4:.55),w,h)}
+function desenha(q){const i=Math.floor(q),f=q-i,k=i<ULT*.53?.05*95/ULT:.02;
   pinta(perto(i),1+k*f,1);if(f>.001)pinta(perto(Math.min(ULT,i+1)),1+k*f*.2,f);ctx.globalAlpha=1}
-function passo(agora){quadro=0;if(!root.classList.contains('filme')||badalando)return;
+function passo(agora){quadro=0;if(!root.classList.contains('filme')||dia)return;
   if(toque.matches){ // acelera e freia por tempo, sem depender do dedo
-    const dt=Math.min(.05,antes?(agora-antes)/1000:.016),falta=alvo-atual,quer=Math.sign(falta)*Math.min(24,Math.abs(falta)*3+1.5);antes=agora;
+    const dt=Math.min(.05,antes?(agora-antes)/1000:.016),falta=alvo-atual,quer=Math.sign(falta)*Math.min(ULT/4,Math.abs(falta)*3+1.5);antes=agora;
     vel+=(quer-vel)*Math.min(1,dt*6);const anda=vel*dt;
     if(Math.abs(falta)<.04||(Math.sign(anda)===Math.sign(falta)&&Math.abs(anda)>=Math.abs(falta))){atual=alvo;vel=0}else atual+=anda;
   }else{atual+=(alvo-atual)*.13;if(Math.abs(alvo-atual)<.02)atual=alvo}
   adianta();desenha(atual);
   if(atual!==alvo)quadro=requestAnimationFrame(passo)}
 async function carregar(){
-  const aviso=document.createElement('p');aviso.id='carga';aviso.setAttribute('role','status');document.body.append(aviso);
-  const fila=[0,...[8,4,2,1].flatMap(p=>Array.from({length:ULT+1},(_,i)=>i).filter(i=>i&&i%p===0&&(p===8||i%(p*2))))];let n=0;
-  const operario=async()=>{while(fila.length){const i=fila.shift();filme[i]=await abre(`filme/${String(i).padStart(3,'0')}.webp`);n++;aviso.textContent=`Carregando o filme ${Math.round(n/(ULT+1)*100)}%`;if(Math.abs(i-atual)<9)desenha(atual)}};
-  try{await Promise.all(Array.from({length:6},operario))}catch(e){if(!filme[0])root.classList.remove('filme')}
-  aviso.remove();sinos=await Promise.all(Array.from({length:17},(_,i)=>abre(`sino/${String(i).padStart(2,'0')}.webp`))).catch(()=>[])}
+  const f=F=empe.matches?EMPE:DEITADO,q=filme=[];ULT=f.n-1;sinos=[];anoitece();for(const b of prontos.values())b?.close?.();prontos.clear();
+  $('mundo').width=f.w;$('mundo').height=f.h;medir();atual=alvo;
+  $('carga')?.remove();const aviso=document.createElement('p');aviso.id='carga';aviso.setAttribute('role','status');document.body.append(aviso);
+  const fila=[0,...[8,4,2,1].flatMap(p=>Array.from({length:f.n},(_,i)=>i).filter(i=>i&&i%p===0&&(p===8||i%(p*2))))];let n=0;
+  const dois=i=>String(i).padStart(2,'0');
+  const operario=async()=>{while(fila.length&&f===F){const i=fila.shift(),m=await abre(`${f.pasta}/${String(i).padStart(3,'0')}.webp`);if(f!==F)return;q[i]=m;n++;aviso.textContent=`Carregando o filme ${Math.round(n/f.n*100)}%`;if(Math.abs(i-atual)<9&&!dia)desenha(atual)}};
+  try{await Promise.all(Array.from({length:6},operario))}catch{if(f===F&&!q[0])root.classList.remove('filme')}
+  aviso.remove();if(f!==F)return;
+  const s=await Promise.all([f.noite,f.dia].map(p=>Promise.all(Array.from({length:f.s},(_,i)=>abre(`${p}${dois(i)}.webp`))))).catch(()=>[]);if(f===F)sinos=s}
 function modo(){const f=!calmo.matches;root.classList.toggle('filme',f);if(f&&!pedido){pedido=1;carregar()}medir()}
+const TIT=$('tit').textContent,FIM=$('fim').textContent;
+function anoitece(){if(!dia)return;dia=badalando=0;root.classList.remove('dia');$('luz').style.opacity=0;$('tit').textContent=TIT;$('fim').textContent=FIM}
 function som(){try{ac||=new AudioContext();ac.resume();const t=ac.currentTime;
   [[.5,.5,7],[1,.6,6],[1.19,.35,4],[1.5,.25,3.4],[2,.3,2.8],[2.74,.15,1.8],[4.07,.07,.9]].forEach(([m,g,d])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=174*m;a.gain.setValueAtTime(g*.25,t);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)})}catch{}}
-$('tocar').onclick=()=>{som();$('tit').textContent='Amanheceu';$('fim').textContent='Você tocou. O sol nasceu em Orvane, e desde então todo ano tem uma noite mais comprida que as outras.';
-  if(!sinos.length||!root.classList.contains('filme'))return;
+$('tocar').onclick=()=>{const eraDia=dia;som();$('tit').textContent='Amanheceu';$('fim').textContent='Você tocou. O sol nasceu em Orvane, e desde então todo ano tem uma noite mais comprida que as outras.';
+  root.classList.add('dia');
+  if(!root.classList.contains('filme')){const i=document.querySelector('#sino img');i.previousElementSibling.srcset='sino/pd06.webp';i.src='sino/d08.webp';return}
+  if(!sinos.length)return;dia=1;
   const ini=badalando=performance.now();
-  (function bate(agora){if(badalando!==ini)return;const s=Math.max(0,agora-ini)/1000,q=Math.exp(-s*.33)*Math.sin(s*3.1),p=(q+1)/2*16,i=Math.min(15,Math.floor(p));
-    pinta(sinos[i],1,1);pinta(sinos[i+1],1,p-i);ctx.globalAlpha=1;
-    $('luz').style.opacity=.5*Math.min(1,s/1.5)*Math.max(.4,Math.exp(-s*.12));
-    if(s<11)requestAnimationFrame(bate);else badalando=0})(ini)};
+  // o sino balanca de noite e a mesma pose clareia ate virar dia
+  (function bate(agora){if(badalando!==ini)return;const s=Math.max(0,agora-ini)/1000,q=Math.exp(-s*.33)*Math.sin(s*3.1),p=(q+1)/2*(F.s-1),i=Math.min(F.s-2,Math.floor(p)),c=Math.min(1,Math.max(0,(s-.5)/5)),k=eraDia?1:c*c*(3-2*c),[n,d]=sinos;
+    if(k<1){pinta(n[i],1,1);pinta(n[i+1],1,p-i)}
+    if(k){pinta(d[i],1,k);pinta(d[i+1],1,k*(p-i))}ctx.globalAlpha=1;
+    $('luz').style.opacity=.45*(eraDia?0:Math.sin(Math.PI*Math.min(1,s/9)))+.12*k;
+    if(s<14)requestAnimationFrame(bate);else badalando=0})(ini)};
 // deslize curto tambem troca de cena; o encaixe do CSS cuida do resto
 let y0=0,cena0=0;
 addEventListener('touchstart',e=>{y0=e.touches[0].clientY;cena0=Math.round(scrollY/secs[0].offsetHeight)},{passive:true});
 addEventListener('touchend',e=>{if(!toque.matches||!root.classList.contains('filme')||e.touches.length)return;const d=y0-e.changedTouches[0].clientY;
   if(Math.abs(d)>45)scrollTo({top:secs[Math.max(0,Math.min(secs.length-1,cena0+Math.sign(d)))].offsetTop,behavior:'smooth'})},{passive:true});
-addEventListener('scroll',mover,{passive:true});addEventListener('resize',medir);addEventListener('load',medir);calmo.addEventListener('change',modo);toque.addEventListener('change',()=>{document.querySelectorAll('.fala').forEach(f=>f.style.opacity='');medir()});modo();
+addEventListener('scroll',mover,{passive:true});addEventListener('resize',medir);addEventListener('load',medir);calmo.addEventListener('change',modo);empe.addEventListener('change',()=>{if(pedido)carregar()});toque.addEventListener('change',()=>{document.querySelectorAll('.fala').forEach(f=>f.style.opacity='');medir()});modo();
 }</script></body></html>
