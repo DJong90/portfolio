@@ -9,6 +9,7 @@ Landing page de scrollytelling em que a rolagem conduz um filme em 3D. O visitan
 ## Como funciona
 
 - **Filme:** 96 quadros em WebP desenhados em um `<canvas>`. A posição da rolagem escolhe o quadro, com uma transição suave entre eles.
+- **No celular:** cada passada de dedo leva à cena seguinte, e o filme avança sozinho até ela.
 - **Sino:** o botão final mostra 17 quadros do balanço e toca uma badalada gerada no navegador com a Web Audio API.
 - **Acessibilidade:** com "reduzir movimento" ativado, ou sem JavaScript, o filme dá lugar a fotos estáticas com o mesmo texto.
 

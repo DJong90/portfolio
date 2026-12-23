@@ -23,6 +23,14 @@ section::after{content:"";position:absolute;inset:35% 0 0;background:linear-grad
 .filme section:last-of-type{height:150vh;margin:0}
 .filme section>img,.filme section::after{display:none}
 .filme .fala{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.dica{display:none}
+@media(pointer:coarse),(max-width:760px){
+.filme{scroll-snap-type:y mandatory}
+.filme section,.filme section:last-of-type{height:100vh;height:100svh;min-height:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.filme #palco{height:100vh;height:100lvh;bottom:auto}
+.filme .fala{position:relative;will-change:opacity}
+.filme .dica{display:block;font-weight:700;margin-top:10px}
+}
 #carga{position:fixed;z-index:5;left:clamp(20px,6vw,96px);top:22px;font-size:15px;margin:0}
 #rota{position:fixed;z-index:4;left:0;bottom:0;height:4px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--brasa)}
 button{font:700 19px "Alegreya Sans",system-ui,sans-serif;min-height:52px;padding:0 28px;margin:8px 0 14px;border:0;border-radius:3px;background:var(--brasa);color:#2a1406;cursor:pointer}
@@ -30,7 +38,7 @@ button:hover{background:#ffd0a0}:focus-visible{outline:3px solid #fff;outline-of
 .mini{font-size:15px;margin:0}.mini a{color:inherit;display:inline-block;padding:10px 0}
 </style></head><body>
 <div id="palco" aria-hidden="true"><canvas id="mundo" width="1024" height="576"></canvas><div id="luz"></div><div id="sombra"></div></div><main>
-<section id="capa" data-t="0 .05"><img src="cena0.jpg" alt="Vila de palafitas com janelas acesas em um lago ao anoitecer"><div class="fala"><h1>Travessia de Orvane</h1><p>Faz noventa noites que o sol não nasce neste vale. Alguém precisa atravessar o gelo e tocar o sino. Hoje é você.</p></div></section>
+<section id="capa" data-t="0 .05"><img src="cena0.jpg" alt="Vila de palafitas com janelas acesas em um lago ao anoitecer"><div class="fala"><h1>Travessia de Orvane</h1><p>Faz noventa noites que o sol não nasce neste vale. Alguém precisa atravessar o gelo e tocar o sino. Hoje é você.</p><p class="dica">Deslize para cima para partir</p></div></section>
 <section id="lago" data-t=".09 .2"><img src="cena1.jpg" loading="lazy" alt="O barco passa entre as casas iluminadas"><div class="fala"><h2>A vila guarda as velas</h2><p>As janelas ainda estão acesas porque ninguém aqui quer ser o primeiro a dormir. Passe devagar. Eles estão olhando.</p></div></section>
 <section id="mata" data-t=".3 .44"><img src="cena2.jpg" loading="lazy" alt="Lanternas acesas em uma floresta de bétulas com neve"><div class="fala"><h2>Alguém deixou lanternas</h2><p>Quatro, uma para cada sineira que veio antes. A última ainda está quente.</p></div></section>
 <section id="gelo" data-t=".52 .565"><img src="cena3.jpg" loading="lazy" alt="Navio inclinado, preso em um mar congelado"><div class="fala"><h2>O navio parou no meio da frase</h2><p>O mar congelou tão depressa que as velas ficaram abertas. Pise nas partes brancas. As escuras são fundas.</p></div></section>
@@ -39,11 +47,11 @@ button:hover{background:#ffd0a0}:focus-visible{outline:3px solid #fff;outline-of
 </main><div id="rota" aria-hidden="true"></div>
 <script>{
 const $=i=>document.getElementById(i),root=document.documentElement,secs=[...document.querySelectorAll('section')],ULT=95;
-const calmo=matchMedia('(prefers-reduced-motion:reduce)'),ctx=$('mundo').getContext('2d',{alpha:false});
-let atual=0,alvo=0,quadro=0,pontos=[],pedido=0,sinos=[],badalando=0,ac;const filme=[];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)'),toque=matchMedia('(pointer:coarse),(max-width:760px)'),ctx=$('mundo').getContext('2d',{alpha:false});
+let atual=0,alvo=0,vel=0,antes=0,quadro=0,pontos=[],pedido=0,sinos=[],badalando=0,ac;const filme=[];
 const abre=u=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>ok(m);m.onerror=no;m.src=u});
 function medir(){ // pares rolagem -> quadro do filme
-  pontos=secs.flatMap(s=>{const [a,b]=s.dataset.t.split(' ').map(Number),y=s.offsetTop;return[[y,a],[y+s.offsetHeight-innerHeight,b]]});mover()}
+  pontos=secs.flatMap(s=>{const [a,b]=s.dataset.t.split(' ').map(Number),y=s.offsetTop;if(toque.matches)return[[y,(a+b)/2]];return[[y,a],[y+s.offsetHeight-innerHeight,b]]});mover()}
 function mover(){
   const y=scrollY,i=pontos.findIndex(p=>p[0]>y);let t;
   if(i<0)t=pontos.at(-1)[1];else if(!i)t=pontos[0][1];
@@ -51,13 +59,24 @@ function mover(){
   alvo=Math.round(t*ULT); // para sempre num quadro inteiro, nitido
   $('rota').style.transform=`scaleX(${Math.min(1,y/Math.max(1,root.scrollHeight-innerHeight))})`;
   if(badalando&&alvo<ULT-1){badalando=0;$('luz').style.opacity=0}
-  if(!quadro&&!badalando)quadro=requestAnimationFrame(passo)}
-function perto(i){for(let d=0;d<=ULT;d++){if(filme[i-d])return filme[i-d];if(filme[i+d])return filme[i+d]}}
+  if(toque.matches)secs.forEach(s=>{s.querySelector('.fala').style.opacity=Math.max(0,1-Math.abs(s.offsetTop-y)/(s.offsetHeight*.55))});
+  if(!quadro&&!badalando){antes=0;quadro=requestAnimationFrame(passo)}}
+// guarda decodificados so os quadros vizinhos: evita engasgo sem encher a memoria do celular
+const prontos=new Map;
+function adianta(){if(!window.createImageBitmap)return;const c=Math.round(atual),r=alvo>=atual?1:-1;
+  for(const [i,b] of prontos)if(Math.abs(i-c)>22){b?.close?.();prontos.delete(i)}
+  for(let d=0;d<=14;d++){const i=c+d*r;if(filme[i]&&!prontos.has(i)){prontos.set(i,null);createImageBitmap(filme[i]).then(b=>prontos.has(i)?prontos.set(i,b):b.close(),()=>{})}}}
+function perto(i){if(prontos.get(i))return prontos.get(i);for(let d=0;d<=ULT;d++){if(filme[i-d])return filme[i-d];if(filme[i+d])return filme[i+d]}}
 function pinta(m,z,a){if(!m)return;const w=1024*z,h=576*z;ctx.globalAlpha=a;ctx.drawImage(m,(1024-w)/2,(576-h)*.55,w,h)}
 function desenha(q){const i=Math.floor(q),f=q-i,k=i<50?.05:.02;
   pinta(perto(i),1+k*f,1);if(f>.001)pinta(perto(Math.min(ULT,i+1)),1+k*f*.2,f);ctx.globalAlpha=1}
-function passo(){quadro=0;if(!root.classList.contains('filme')||badalando)return;
-  atual+=(alvo-atual)*.13;if(Math.abs(alvo-atual)<.02)atual=alvo;desenha(atual);
+function passo(agora){quadro=0;if(!root.classList.contains('filme')||badalando)return;
+  if(toque.matches){ // acelera e freia por tempo, sem depender do dedo
+    const dt=Math.min(.05,antes?(agora-antes)/1000:.016),falta=alvo-atual,quer=Math.sign(falta)*Math.min(24,Math.abs(falta)*3+1.5);antes=agora;
+    vel+=(quer-vel)*Math.min(1,dt*6);const anda=vel*dt;
+    if(Math.abs(falta)<.04||(Math.sign(anda)===Math.sign(falta)&&Math.abs(anda)>=Math.abs(falta))){atual=alvo;vel=0}else atual+=anda;
+  }else{atual+=(alvo-atual)*.13;if(Math.abs(alvo-atual)<.02)atual=alvo}
+  adianta();desenha(atual);
   if(atual!==alvo)quadro=requestAnimationFrame(passo)}
 async function carregar(){
   const aviso=document.createElement('p');aviso.id='carga';aviso.setAttribute('role','status');document.body.append(aviso);
@@ -75,5 +94,10 @@ $('tocar').onclick=()=>{som();$('tit').textContent='Amanheceu';$('fim').textCont
     pinta(sinos[i],1,1);pinta(sinos[i+1],1,p-i);ctx.globalAlpha=1;
     $('luz').style.opacity=.5*Math.min(1,s/1.5)*Math.max(.4,Math.exp(-s*.12));
     if(s<11)requestAnimationFrame(bate);else badalando=0})(ini)};
-addEventListener('scroll',mover,{passive:true});addEventListener('resize',medir);addEventListener('load',medir);calmo.addEventListener('change',modo);modo();
+// deslize curto tambem troca de cena; o encaixe do CSS cuida do resto
+let y0=0,cena0=0;
+addEventListener('touchstart',e=>{y0=e.touches[0].clientY;cena0=Math.round(scrollY/secs[0].offsetHeight)},{passive:true});
+addEventListener('touchend',e=>{if(!toque.matches||!root.classList.contains('filme')||e.touches.length)return;const d=y0-e.changedTouches[0].clientY;
+  if(Math.abs(d)>45)scrollTo({top:secs[Math.max(0,Math.min(secs.length-1,cena0+Math.sign(d)))].offsetTop,behavior:'smooth'})},{passive:true});
+addEventListener('scroll',mover,{passive:true});addEventListener('resize',medir);addEventListener('load',medir);calmo.addEventListener('change',modo);toque.addEventListener('change',()=>{document.querySelectorAll('.fala').forEach(f=>f.style.opacity='');medir()});modo();
 }</script></body></html>

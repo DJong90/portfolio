@@ -12,6 +12,7 @@ Landing page editorial que conta, em forma de diário, a viagem de uma sineira p
 - Texto de introdução que acende conforme a rolagem
 - Cena da floresta fixa na tela, com aproximação da câmera
 - Cards empilhados que recuam quando o próximo chega
+- No celular, os cards viram um carrossel que passa com o dedo para o lado
 - Paralaxe nas fotos de tela cheia
 
 Com "reduzir movimento" ativado, ou se as bibliotecas não carregarem, a página aparece sem animações e com todo o conteúdo.
