@@ -29,7 +29,7 @@ p{margin:0 0 12px;max-width:52ch;text-wrap:pretty}img{display:block;max-width:10
 <header class="cheia" id="capa"><img data-par src="foto_vila.jpg" alt="Casa de palafita com janelas acesas refletidas na água escura" style="object-position:38% 50%"><div><h1 data-palavras>Diário da sineira</h1><p>Orvane, nonagésima noite sem sol. Eu me chamo Ilma, e o sino é problema meu.</p></div></header>
 <style>#intro{padding:clamp(80px,16vh,180px) clamp(20px,6vw,96px)}#intro p{font:400 clamp(28px,4.4vw,56px)/1.22 Gloock,Georgia,serif;max-width:22em;margin:0}</style>
 <section id="intro"><p data-palavras>Minha avó dizia que tocar sino é o único trabalho em que todo mundo percebe quando você falta. Levaram o badalo em setembro. Ninguém dormiu direito desde então.</p></section>
-<section class="cheia" id="mata" data-cena><img src="foto_mata.jpg" alt="Lanterna acesa entre bétulas, com luz quente sobre a neve" style="object-position:22% 50%"><div><h2>As lanternas já estavam acesas</h2><p data-sobe>Entrei na mata esperando breu e achei luz. Quatro lanternas, óleo novo, nenhuma pegada além das minhas.</p><p data-sobe>Apaguei uma para economizar. Quando olhei para trás, estava acesa outra vez.</p></div></section>
+<div class="trilho"><section class="cheia" id="mata" data-cena><img src="foto_mata.jpg" alt="Lanterna acesa entre bétulas, com luz quente sobre a neve" style="object-position:22% 50%"><div><h2>As lanternas já estavam acesas</h2><p data-sobe>Entrei na mata esperando breu e achei luz. Quatro lanternas, óleo novo, nenhuma pegada além das minhas.</p><p data-sobe>Apaguei uma para economizar. Quando olhei para trás, estava acesa outra vez.</p></div></section></div>
 <style>
 #pilha{padding:clamp(70px,14vh,150px) clamp(16px,5vw,72px) 12vh}
 #pilha article{position:sticky;top:9vh;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);min-height:min(74vh,680px);margin-bottom:12vh;background:#2a1d17;border-radius:6px;overflow:hidden;transform-origin:50% 0}
@@ -46,6 +46,7 @@ html{scroll-snap-type:y proximity}
 #pilha article{top:8vh;top:8svh;height:84vh;height:84svh;min-height:0;margin-bottom:12vh;margin-bottom:12svh;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;will-change:transform;box-shadow:0 -18px 40px -18px #000a}
 #pilha figure{min-height:0}#pilha div{align-self:start}
 .ima{display:block;position:absolute;left:0;top:calc(var(--i)*96vh);top:calc(var(--i)*96svh);width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+.js .trilho{height:200vh;height:200svh}.js #mata{position:sticky;top:0}
 .cheia>img{will-change:transform}
 }
 </style>
@@ -76,21 +77,22 @@ else{
     if(longo)gsap.fromTo(w,{opacity:.16},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:e,start:'top 78%',end:'bottom 45%',scrub:.8}});
     else gsap.from(w,{yPercent:110,duration:1,ease:'power4.out',stagger:.06,delay:capa?1.5:0,scrollTrigger:capa?undefined:{trigger:e,start:'top 86%',once:true}})});
   todos('[data-par]',m=>gsap.fromTo(m,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:m.parentNode,start:'top bottom',end:'bottom top',scrub:toque?1.4:1}}));
-  if(toque)todos('[data-cena]',s=>{ // sem travar a tela: a rolagem nativa fica livre
-    gsap.fromTo(s.querySelector('img'),{scale:1.16,transformOrigin:'30% 50%'},{scale:1,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom bottom',scrub:1.4}});
-    gsap.from(s.querySelectorAll('[data-sobe]'),{autoAlpha:0,y:28,stagger:.25,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 35%',once:true}})});
+  if(toque)todos('[data-cena]',s=>gsap.timeline({scrollTrigger:{trigger:s.parentNode,start:'top top',end:'bottom bottom',scrub:.9}}) // presa por sticky nativo
+    .fromTo(s.querySelector('img'),{scale:1.22,transformOrigin:'30% 50%'},{scale:1,ease:'none',duration:1})
+    .from(s.querySelectorAll('[data-sobe]'),{autoAlpha:0,y:40,stagger:.3,duration:.3,ease:'none'},.12));
   else todos('[data-cena]',s=>gsap.timeline({scrollTrigger:{trigger:s,start:'top top',end:'+=130%',scrub:1.1,pin:true,anticipatePin:1}})
     .fromTo(s.querySelector('img'),{scale:1.22,transformOrigin:'30% 50%'},{scale:1,ease:'none',duration:1})
     .from(s.querySelectorAll('[data-sobe]'),{autoAlpha:0,y:40,stagger:.3,duration:.3,ease:'none'},.12));
   const c=gsap.utils.toArray('#pilha article');
   c.forEach((a,i)=>c[i+1]&&gsap.to(a,{scale:.92+i*.02,ease:'none',scrollTrigger:{trigger:c[i+1],start:'top 85%',end:'top 12%',scrub:true}}));
-  if(toque){ // um deslize = um card; antes e depois da pilha a rolagem segue livre
-    const imas=[...document.querySelectorAll('.ima')];let y0=0,pos=0;
-    const lugar=()=>{const t=imas[0].getBoundingClientRect().top,passo=imas[1].getBoundingClientRect().top-t;return -t/passo};
-    addEventListener('touchstart',e=>{y0=e.touches[0].clientY;pos=lugar()},{passive:true});
-    addEventListener('touchend',e=>{const d=y0-e.changedTouches[0].clientY;if(e.touches.length||Math.abs(d)<45||pos<-.05||pos>2.05)return;
-      const i=d>0?Math.floor(pos+.05)+1:Math.ceil(pos-.05)-1;
-      if(imas[i])scrollTo({top:imas[i].getBoundingClientRect().top+scrollY,behavior:'smooth'})},{passive:true});
+  if(toque){ // um deslize = uma parada: floresta (inicio e fim) e os tres cards; fora disso a rolagem segue livre
+    const trilho=document.querySelector('.trilho'),imas=[...document.querySelectorAll('.ima')];let y0=0,pos=0;
+    const paradas=()=>{const t=e=>e.getBoundingClientRect().top+scrollY,m=t(trilho);return[m,m+trilho.offsetHeight-trilho.firstElementChild.offsetHeight,...imas.map(t)]};
+    addEventListener('touchstart',e=>{y0=e.touches[0].clientY;pos=scrollY},{passive:true});
+    addEventListener('touchend',e=>{const d=y0-e.changedTouches[0].clientY,p=paradas();
+      if(e.touches.length||Math.abs(d)<45||pos<p[0]-30||pos>p.at(-1)+30)return;
+      const alvo=d>0?p.find(y=>y>pos+30):p.findLast(y=>y<pos-30);
+      if(alvo!==undefined)scrollTo({top:alvo,behavior:'smooth'})},{passive:true});
   }
   gsap.timeline({onComplete:()=>abre.remove()}).from('#abre i',{scaleX:0,duration:1,ease:'power3.inOut'}).to(abre,{yPercent:-100,duration:.9,ease:'power4.inOut'},'+=.1');
   addEventListener('load',()=>ScrollTrigger.refresh());
